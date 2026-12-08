@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.9.2](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.2) (2026-12-09)
+
+- fix: security updates (dependency lock file refreshed to resolve npm audit and Snyk findings)
+
 ## [1.9.1](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.1)
 
 - fix: security updates
