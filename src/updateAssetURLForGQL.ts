@@ -40,33 +40,42 @@ function processEntry(entry:any) {
 }
 
 function findRTEFieldAndUpdateURL(fieldData:any) {
-  const rteField = findRTEField(fieldData);
+  const rteFields = findRTEFields(fieldData);
 
-  if (!rteField) return;
+  rteFields.forEach((rteField:any) => {
+    const edges = rteField?.embedded_itemsConnection?.edges;
+    edges.forEach((edge:any) => {
+      const node = edge.node;
+      if (node?.url && node?.filename) {
 
-  const edges = rteField?.embedded_itemsConnection?.edges;
-  edges.forEach((edge:any) => {
-    const node = edge.node;
-    if (node?.url && node?.filename) {
-      
-      if (!node?.system?.uid) throw new Error('Asset UID not found in the response');
+        if (!node?.system?.uid) throw new Error('Asset UID not found in the response');
 
-      const correspondingAsset = rteField?.json?.children?.find((child:any) => child.attrs['asset-uid'] === node.system.uid);
-      correspondingAsset.attrs['asset-link'] = node.url;
-    }
+        updateAssetLink(rteField?.json, node.system.uid, node.url);
+      }
+    });
   });
 }
 
-function findRTEField(fieldData: any): any {
-  if (fieldData?.embedded_itemsConnection) {
-    return fieldData;
+function updateAssetLink(rteNode:any, assetUid:string, url:string) {
+  if (!rteNode || typeof rteNode !== 'object') return;
+  if (Array.isArray(rteNode)) {
+    rteNode.forEach((child:any) => updateAssetLink(child, assetUid, url));
+    return;
+  }
+  if (rteNode.attrs?.['asset-uid'] === assetUid) {
+    rteNode.attrs['asset-link'] = url;
+  }
+  updateAssetLink(rteNode.children, assetUid, url);
+}
+
+function findRTEFields(fieldData: any, found: any[] = []): any[] {
+  if (!fieldData || typeof fieldData !== 'object') return found;
+  if (fieldData.embedded_itemsConnection) {
+    found.push(fieldData);
+    return found;
   }
   for (const key in fieldData) {
-    if (fieldData[key] && typeof fieldData[key] === 'object') {
-      const found = findRTEField(fieldData[key]);
-      if (found) {
-        return found;
-      }
-    }
+    findRTEFields(fieldData[key], found);
   }
+  return found;
 }
