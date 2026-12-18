@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.9.3](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.3)
+
+- fix: `updateAssetURLForGQL` now updates `asset-link` on every matching asset node, including assets nested inside other nodes (for example inline in a paragraph or inside a list) and assets used more than once, and handles every JSON RTE field of an entry instead of only the first one found.
+
 ## [1.9.2](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.2) (2026-12-09)
 
 - fix: security updates (dependency lock file refreshed to resolve npm audit and Snyk findings)
