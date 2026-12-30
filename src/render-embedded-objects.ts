@@ -88,5 +88,6 @@ export function renderContent(content: (string | string[]), option: Option): (st
 function findAndReplaceEmbeddedItem(content:string, embededObjectTag: string, metadata: Metadata, option: Option): string {    
     const embeddedObjects = findEmbeddedItems(metadata, option.entry)
     const renderString = findRenderString(embeddedObjects[0], metadata, option.renderOption)
-    return content.replace(embededObjectTag, renderString)
+    // A function keeps patterns such as $& in the rendered HTML from being expanded
+    return content.replace(embededObjectTag, () => renderString)
 }

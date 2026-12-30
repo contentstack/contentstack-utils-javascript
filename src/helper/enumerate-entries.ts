@@ -105,11 +105,11 @@ export function referenceToHTML(
   }
 
   if ((node.attrs.type === 'entry' || node.attrs.type === 'asset') && node.attrs['display-type'] === 'link') {
-    const entryText = node.children ? nodeChildrenToHTML(node.children, renderOption, renderEmbed) : '';
     if (renderOption[node.type] !== undefined) {
       return sendToRenderOption(node);
     }
 
+    const entryText = node.children ? nodeChildrenToHTML(node.children, renderOption, renderEmbed) : '';
     const href = node.attrs.href || node.attrs.url;
     let aTagAttrs = `${node.attrs.style ? ` style="${node.attrs.style}"` : ``}${node.attrs['class-name'] ? ` class="${node.attrs['class-name']}"` : ``}${node.attrs.id ? ` id="${node.attrs.id}"` : ``}${href ? ` href="${href}"` : ``}`;
     if (node.attrs.target) {

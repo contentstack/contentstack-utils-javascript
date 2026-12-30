@@ -218,6 +218,15 @@ describe('Embedded object render from content', () => {
         expect(makeRenderFunction([entryMultilevelEmbed.rich_text_editor, entryMultilevelEmbed.rte], embeddedObjectWithMultiRenderOption)).toEqual([entryMultipleRichText, entrymultipleRTERenderOption])
         done()
     })
+
+    it('should keep dollar patterns in the rendered HTML', () => {
+        const tag = '<div class="embedded-entry block-entry" type="entry" data-sys-entry-uid="e1" data-sys-entry-locale="en-us" data-sys-content-type-uid="ct" sys-style-type="block"></div>'
+        const entry: any = { uid: 'p', rte: tag, _embedded_items: { rte: [{ uid: 'e1', _content_type_uid: 'ct', title: 'x' }] } }
+
+        render({ entry, renderOption: { block: () => '<b>$$5, $& and $1</b>' } })
+
+        expect(entry.rte).toBe('<b>$$5, $& and $1</b>')
+    })
 })
 function makeRenderFunction(content: string | string[] = '', option: Option = embeddedAssetWithNoRenderOption) {
     return renderContent(content, option)

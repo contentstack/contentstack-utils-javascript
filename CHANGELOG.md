@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.9.3](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.3) (2026-12-30)
+
+- Fix: `render` and `renderContent` keep `$` patterns such as `$$` and `$&` in rendered HTML. They were expanded, so a price like `$$5` lost a character.
+- Fix: Children of link references in JSON RTE are rendered once instead of twice.
+
 ## [1.9.2](https://github.com/contentstack/contentstack-utils-javascript/tree/v1.9.2) (2026-12-09)
 
 - fix: security updates (dependency lock file refreshed to resolve npm audit and Snyk findings)
